@@ -21,11 +21,10 @@ public class AULog {
     
     @inline(__always)
     static func log(_ messages: Any..., file: String = #file, function: String = #function) {
+        guard Self.printLog else { return }
         let message = messages.reduce("") { "\($0) \($1)" }
-        if Self.printLog {
-            let fileName = URL(fileURLWithPath: file).lastPathComponent.split(separator: ".")[0]
-            logger.log("\(fileName).\(function): \(message)")
-        }
+        let fileName = URL(fileURLWithPath: file).lastPathComponent.split(separator: ".")[0]
+        logger.log("\(fileName).\(function): \(message)")
     }
 }
 
